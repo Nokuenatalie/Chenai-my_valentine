@@ -69,43 +69,48 @@
 <div class="container" id="container">
   <h1>Hey CHENAI my love 💖</h1>
   <p>Sorry I took soo much time, but there is something I wanna ask you?</p>
-  <button class="yes" onclick="step2()">Yes, go ahead</button>
+  <button id="btn1" class="yes">Yes, go ahead</button>
 </div>
 
 <script>
+const container = document.getElementById('container');
+const btn1 = document.getElementById('btn1');
+
+btn1.addEventListener('click', step2);
+
 function step2() {
-  const container = document.getElementById('container');
   container.innerHTML = `
     <h1>💌</h1>
     <p>I know you are already my girlfriend, but I just wanna make you feel special coz you are 💖</p>
-    <button class="next" onclick="step3()">Next</button>
+    <button id="btnNext" class="next">Next</button>
   `;
+  document.getElementById('btnNext').addEventListener('click', step3);
 }
 
 function step3() {
-  const container = document.getElementById('container');
   container.innerHTML = `
     <h1>Chenai babe 💖</h1>
     <p>Will you be my Valentine?</p>
-    <button class="yes" onclick="step4()">Yes</button>
-    <button class="no" onclick="noClicked()">No</button>
+    <button id="btnYes" class="yes">Yes</button>
+    <button id="btnNo" class="no">No</button>
   `;
+  document.getElementById('btnYes').addEventListener('click', step4);
+  document.getElementById('btnNo').addEventListener('click', noClicked);
 }
 
 function step4() {
-  const container = document.getElementById('container');
   container.innerHTML = `
     <h1>💖 My Love 💖</h1>
     <p>I wanted to do so many nice things for you on Valentine's Day, but we're too far away from each other and I ran out of good ideas. I hope you know that I love you anyway, and when we are in the same place it will be easier for us to celebrate together. Distance means nothing when someone means everything, and that someone is you 💖</p>
   `;
-  createHearts(50); // start floating hearts
+  createHearts(50);
 }
 
 function noClicked() {
   alert("It's okay Chenai 😅💖 I still love you!");
 }
 
-// Function to create floating hearts only when final step
+// Heart animation
 function createHearts(num) {
   for (let i=0; i<num; i++){
     const heart = document.createElement('div');
@@ -116,9 +121,17 @@ function createHearts(num) {
     document.body.appendChild(heart);
     setTimeout(()=>heart.remove(), 4000);
   }
-  // Optional: continue adding random hearts every 300ms
   setInterval(()=>{
     const heart = document.createElement('div');
     heart.classList.add('heart');
     heart.style.left = Math.random() * window.innerWidth + 'px';
-    heart.style.animationDuration = (2 + Math.random()*3) + 's*
+    heart.style.animationDuration = (2 + Math.random()*3) + 's';
+    heart.style.width = heart.style.height = (10 + Math.random()*20) + 'px';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(), 4000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
