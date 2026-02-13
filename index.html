@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chenai, my Valentine 💖</title>
+<style>
+  body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+    overflow:hidden;
+    color:#fff;
+  }
+  .container {
+    background: rgba(0,0,0,0.4);
+    padding:30px 50px;
+    border-radius:15px;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+  }
+  h1 {
+    font-size:2em;
+    margin-bottom:20px;
+  }
+  p {
+    font-size:1.2em;
+    margin-bottom:30px;
+  }
+  button {
+    padding:12px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    margin:5px;
+    transition: transform 0.2s;
+  }
+  button:hover {
+    transform: scale(1.1);
+  }
+  .yes { background-color:#ff66b2; color:white; }
+  .next { background-color:#ff3385; color:white; }
+  .no { background-color:#ccc; color:black; }
+
+  /* Heart animation */
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: red;
+    transform: rotate(45deg);
+    animation: float 4s linear infinite;
+    opacity:0.7;
+  }
+  .heart::before, .heart::after {
+    content:"";
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:red;
+    border-radius:50%;
+  }
+  .heart::before { top:-10px; left:0; }
+  .heart::after { left:10px; top:0; }
+  @keyframes float {
+    0% { transform: translateY(0) rotate(45deg); opacity:0.7; }
+    50% { opacity:1; }
+    100% { transform: translateY(-600px) rotate(45deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container" id="container">
+  <h1>Hey CHENAI my love 💖</h1>
+  <p>Sorry I took soo much time, but there is something I wanna ask you?</p>
+  <button class="yes" onclick="step2()">Yes, go ahead</button>
+</div>
+
+<script>
+function step2() {
+  const container = document.getElementById('container');
+  container.innerHTML = `
+    <h1>💌</h1>
+    <p>I know you are already my girlfriend, but I just wanna make you feel special coz you are 💖</p>
+    <button class="next" onclick="step3()">Next</button>
+  `;
+}
+
+function step3() {
+  const container = document.getElementById('container');
+  container.innerHTML = `
+    <h1>Chenai babe 💖</h1>
+    <p>Will you be my Valentine?</p>
+    <button class="yes" onclick="step4()">Yes</button>
+    <button class="no" onclick="noClicked()">No</button>
+  `;
+}
+
+function step4() {
+  const container = document.getElementById('container');
+  container.innerHTML = `
+    <h1>💖 My Love 💖</h1>
+    <p>I wanted to do so many nice things for you on Valentine's Day, but we're too far away from each other and I ran out of good ideas. I hope you know that I love you anyway, and when we are in the same place it will be easier for us to celebrate together. Distance m
